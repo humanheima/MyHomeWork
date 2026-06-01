@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">MyHomeWork</string>
+    <string name="simple_tip">For simple, please select start time, end time and input minimum magnitude to query earthquake data, then click the button to query</string>
+    <string name="input_start_time_hint">like:2026&#8211;06&#8211;01</string>
+    <string name="end_time_format_hint">like:2026&#8211;06&#8211;02</string>
+    <string name="minimum_magnitude">input minimum magnitude,number like 7</string>
+    <string name="send_request">Send request</string>
+    <string name="select_start_time">select start time</string>
+    <string name="select_end_time">select end time</string>
+
+
+</resources>
