@@ -12,9 +12,8 @@ constraintlayout = "2.2.1"
 gsonVersion = '2.8.7'
 retrofitVersion = '2.9.0'
 
-viewmodelKtxVersion = "2.6.2"
-livedataKtxVersion = "2.6.2"
-runtimeKtxVersion = "2.6.2"
+lifecycleVersion = "2.8.6"
+amapVersion = "latest.integration"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -29,9 +28,11 @@ androidx-constraintlayout = { group = "androidx.constraintlayout", name = "const
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gsonVersion" }
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofitVersion" }
 retrofitConverter = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofitVersion" }
-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "viewmodelKtxVersion" }
-livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "livedataKtxVersion" }
-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "runtimeKtxVersion" }
+viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleVersion" }
+livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "lifecycleVersion" }
+runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleVersion" }
+amap3dmap = { group = "com.amap.api", name = "3dmap-location-search", version.ref = "amapVersion" }
+#amapLocation = { group = "com.amap.api", name = "location", version.ref = "amapVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

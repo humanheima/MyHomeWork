@@ -16,10 +16,24 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            //for amap sdk,
+            abiFilters  "armeabi-v7a", "arm64-v8a"
+        }
     }
 
     signingConfigs {
         release {
+            storeFile file(STORE_FILE)
+            storePassword STORE_PASSWORD
+            keyAlias KEY_ALIAS
+            keyPassword KEY_PASSWORD
+        }
+
+        // Warning: use same signing config for debug and release, just for easier use map sdk.
+        // https://lbs.amap.com/faq/android/map-sdk/create-project/43112
+        debug {
             storeFile file(STORE_FILE)
             storePassword STORE_PASSWORD
             keyAlias KEY_ALIAS
@@ -52,12 +66,15 @@ dependencies {
     implementation libs.gson
     implementation libs.retrofit
     implementation libs.retrofitConverter
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6")
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.6")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
+    implementation libs.viewmodel.ktx
+    implementation libs.livedata.ktx
+    implementation libs.runtime.ktx
 
     testImplementation libs.junit
     androidTestImplementation libs.androidx.junit
     androidTestImplementation libs.androidx.espresso.core
+
+    implementation libs.amap3dmap
+    //implementation libs.amapLocation
 
 }

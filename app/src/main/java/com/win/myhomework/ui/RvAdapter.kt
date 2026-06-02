@@ -1,5 +1,6 @@
 package com.win.myhomework.ui
 
+import android.graphics.Color
 import android.view.View
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
@@ -18,7 +19,10 @@ import java.util.Date
 class RvAdapter() :
     ListAdapter<Feature, RvAdapter.ViewHolder>(EarthquakeDiffCallback()) {
 
+    var onclickAction: ((Feature) -> Unit)? = null
+
     private val dateFormat = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+
 
     override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): ViewHolder {
         val view = android.view.LayoutInflater.from(parent.context)
@@ -35,6 +39,20 @@ class RvAdapter() :
             val date = Date(timeInMillis)
 
             tvTime.text = dateFormat.format(date)
+
+            val mag: Double? = item?.properties?.mag
+
+            if ((mag ?: 0.0) > 7.5) {
+                tvTitle.setTextColor(Color.RED) // 大地震标红
+            } else {
+                tvTitle.setTextColor(Color.BLACK)
+            }
+
+            itemView.setOnClickListener {
+                item?.let { feature ->
+                    onclickAction?.invoke(feature)
+                }
+            }
         }
 
     }

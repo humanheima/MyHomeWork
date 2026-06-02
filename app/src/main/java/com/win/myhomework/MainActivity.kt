@@ -48,6 +48,10 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        adapter.onclickAction = { feature ->
+            MapInfoActivity.launch(this)
+        }
+
         observeData()
 
         initViews()
